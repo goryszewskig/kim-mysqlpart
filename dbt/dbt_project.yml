@@ -1,0 +1,29 @@
+name: mysql_partition_demo
+version: "1.0.0"
+config-version: 2
+
+profile: mysql_partition_demo
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+
+# ---------------------------------------------------------------------------
+# Partition maintenance configuration.
+# Override per run, e.g.:
+#   dbt run --vars '{"partition": {"month": {"ahead": 6, "retention": 12}}}'
+# ahead:     how many periods into the future partitions must exist
+# retention: partitions older than this many periods are dropped (data loss!)
+# ---------------------------------------------------------------------------
+vars:
+  partition:
+    month:
+      ahead: 3
+      retention: 6
+    day:
+      ahead: 7
+      retention: 14
+
+models:
+  mysql_partition_demo:
+    +materialized: table

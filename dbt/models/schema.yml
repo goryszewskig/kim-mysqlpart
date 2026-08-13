@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: monthpart
+    description: >
+      Demo table partitioned monthly (RANGE COLUMNS on created_month).
+      Partitions are created/kept/dropped by the maintain_partitions macro
+      invoked from the model post-hook.
+    columns:
+      - name: id
+        tests:
+          - not_null
+          - unique
+      - name: created_month
+        tests:
+          - not_null
+
+  - name: daypart
+    description: >
+      Demo table partitioned daily (RANGE COLUMNS on created_day).
+      Partitions are created/kept/dropped by the maintain_partitions macro
+      invoked from the model post-hook.
+    columns:
+      - name: id
+        tests:
+          - not_null
+          - unique
+      - name: created_day
+        tests:
+          - not_null

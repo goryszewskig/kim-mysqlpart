@@ -1,0 +1,10 @@
+mysql_partition_demo:
+  target: dev
+  outputs:
+    dev:
+      type: mysql
+      server: "{{ env_var('MYSQL_HOST', 'localhost') }}"
+      port: "{{ env_var('MYSQL_PORT', '3306') | as_number }}"
+      schema: "{{ env_var('MYSQL_DATABASE', 'analytics') }}"
+      username: "{{ env_var('MYSQL_USER', 'dbt') }}"
+      password: "{{ env_var('MYSQL_PASSWORD', 'dbt') }}"

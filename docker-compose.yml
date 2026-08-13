@@ -1,0 +1,36 @@
+name: kim-mysqlpart
+
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpw
+      MYSQL_ROOT_HOST: "%"
+      MYSQL_DATABASE: analytics
+      MYSQL_USER: dbt
+      MYSQL_PASSWORD: dbtpw
+    ports:
+      - "3306:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-prootpw"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+
+  dbt:
+    build: .
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      MYSQL_HOST: mysql
+      MYSQL_PORT: "3306"
+      MYSQL_DATABASE: analytics
+      MYSQL_USER: dbt
+      MYSQL_PASSWORD: dbtpw
+      DBT_PROFILES_DIR: /dbt
+    volumes:
+      - ./dbt:/dbt
+      - ./scripts:/scripts:ro
+    entrypoint: ["bash", "/scripts/e2e.sh"]
